@@ -118,14 +118,6 @@ def rollback(self):
 
 ### Vérification
 
-**Flux normal** : `POST /saga/order` avec `{"user_id": 1, "items": [{"product_id": 3, "quantity": 2}, {"product_id": 2, "quantity": 4}]}` (collection Postman de l'orchestrateur).
-
-<!-- Coller ici les logs de l'orchestrateur (Docker Desktop > Logs) -->
-
-**Échec et compensation** : on arrête le conteneur `payments_api`, puis on relance la même requête. La saga doit passer par `CreatePaymentFailure -> STOCK_INCREASED` puis `DeleteOrder -> ORDER_DELETED`, la commande doit être supprimée et le stock doit revenir à sa valeur d'avant.
-
-### Vérification
-
 **Flux normal** : `POST /saga/order` avec `{"user_id": 1, "items": [{"product_id": 3, "quantity": 2}, {"product_id": 2, "quantity": 4}]}`. Les logs de l'orchestrateur suivent le chemin optimal de la machine à états. Le paiement 3 est créé pour la commande 3 avec le montant calculé par le Store Manager (249,50 $) :
 
 ```txt
